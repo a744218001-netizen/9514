@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-TW">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#131f06",
+            "on-surface": "#1c1c19",
+            "surface-variant": "#e5e2dd",
+            "surface-container-low": "#f6f3ee",
+            "background": "#fcf9f4",
+            "inverse-primary": "#dfc0ae",
+            "surface-container-high": "#ebe8e3",
+            "on-secondary-fixed-variant": "#3e4b2d",
+            "secondary-container": "#d2e3ba",
+            "on-background": "#1c1c19",
+            "outline": "#81756e",
+            "secondary-fixed": "#d8e8bf",
+            "secondary-fixed-dim": "#bccca4",
+            "primary-fixed-dim": "#dfc0ae",
+            "on-tertiary-fixed-variant": "#284b5a",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "secondary": "#556343",
+            "on-primary-fixed-variant": "#584234",
+            "on-error-container": "#93000a",
+            "primary-container": "#3e2b1e",
+            "surface-bright": "#fcf9f4",
+            "surface-container": "#f0ede9",
+            "primary": "#27170b",
+            "outline-variant": "#d2c4bc",
+            "inverse-on-surface": "#f3f0eb",
+            "tertiary-fixed-dim": "#a8ccdd",
+            "surface-tint": "#715a4a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#001f29",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e5e2dd",
+            "on-primary": "#ffffff",
+            "surface-dim": "#dcdad5",
+            "tertiary-fixed": "#c4e8fa",
+            "on-secondary-container": "#576645",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#799cac",
+            "inverse-surface": "#31302d",
+            "tertiary": "#001d28",
+            "tertiary-container": "#0b3341",
+            "surface": "#fcf9f4",
+            "on-primary-container": "#ad9180",
+            "on-surface-variant": "#4f453f",
+            "on-error": "#ffffff",
+            "primary-fixed": "#fddcc9",
+            "on-primary-fixed": "#28180c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "24px",
+            "margin-desktop": "64px",
+            "section-gap": "120px",
+            "unit": "8px",
+            "margin-mobile": "20px",
+            "container-max": "1280px"
+          },
+          "fontFamily": {
+            "headline-xl": ["Noto Serif"],
+            "headline-lg": ["Noto Serif"],
+            "body-lg": ["Be Vietnam Pro"],
+            "headline-md": ["Noto Serif"],
+            "body-md": ["Be Vietnam Pro"],
+            "label-sm": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .tactile-grain {
+      background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuA4zNRi3zvN31BZsWwzWxXKBkG53LXtMbPN4LqByfoS-76cxIWGIAmg9ZpDKIFpffLb8sJNa4s31tFmGkrgHoj8XfhoIm1TbL5L2X3vUIl7dqvZpNNZKZ4vABfeatCyamiioCe7CaDg-xJzljKCgewTjPLnx4-RjiITYrqgZUw2WDLp5lmWdmw3sGKPRS_0sHBY70SkSYfjEGTNEzljM4vzDC0iiVWMWABf_JKNEYqN7mR9S--npRZFXeBiYY6X5wG_QId5UQEDEJeN);
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.05
+    }
+
+    .image-reveal {
+      overflow: hidden;
+      background-color: #f0ede9
+    }
+
+    .image-reveal img {
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1)
+    }
+
+    .image-reveal:hover img {
+      transform: scale(1.05)
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="fixed inset-0 tactile-grain z-50"></div>
+  <!-- Navigation -->
+  <nav
+    class="fixed top-0 w-full z-50 bg-stone-50/95 backdrop-blur-md border-b border-stone-200/40 flex justify-between items-center px-8 md:px-16 py-8 max-w-full">
+    <div class="text-2xl font-serif font-normal tracking-tighter text-amber-950">心雕居 Xindiao Ju</div>
+    <div class="hidden md:flex gap-10 font-serif tracking-widest text-sm uppercase items-center">
+      <a class="text-amber-900 border-b border-amber-900/20 pb-1 hover:text-amber-800 transition-colors duration-500"
+        href="#">Philosophy</a>
+      <a class="text-stone-500 hover:text-amber-800 transition-colors duration-500" href="#">Kitchen</a>
+      <a class="text-stone-500 hover:text-amber-800 transition-colors duration-500" href="#">Heritage</a>
+      <a class="text-stone-500 hover:text-amber-800 transition-colors duration-500" href="#">Contact</a>
+      <button
+        class="ml-4 px-6 py-2 bg-primary text-on-primary font-label-sm rounded-none hover:bg-on-primary-fixed-variant transition-all shadow-md border border-on-primary-fixed-variant">Reservations</button>
+    </div>
+    <div class="md:hidden">
+      <span class="material-symbols-outlined text-primary">menu</span>
+    </div>
+  </nav>
+  <!-- Hero Section -->
+  <header class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img class="w-full h-full object-cover grayscale-[20%] brightness-75"
+        data-alt="A serene landscape of the Miaoli coastline at dusk, featuring dramatic wooden artisan structures standing against a backdrop of rolling mountains and the shimmering sea. The lighting is low-key and ethereal, reflecting the organic and rustic essence of Xindiao Ju. The composition is wide and cinematic, emphasizing the vastness of the natural environment and the tranquility of the artistic retreat."
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPWRQvI8UKUv9Aa5Y6OaFM2wPGk8YVeqzIKohdNKenCMoxWoYL45Y9hdu4g7U-yk56SqjdWh0wbemjF58AM3lNF5CNsu2pP7ww08cAZrrgdeay9M_ycH3FbYb-VG3F6gAut4i3D01FoHqOWVs15E2476jZ8p5Xc6_FPYeCua1nzeGC6t71QAnHODK5sdzk9sH_pFdlMMC-vJIWxbtKTdKqvJVudgVFpotEVRbiCNNNhZS2CxWExgXhi_gPF8X6AKOnBCoyl6IeSyri" />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/40"></div>
+    </div>
+    <div class="relative z-10 text-center px-gutter max-w-4xl">
+      <h1 class="font-headline-xl text-white mb-6 tracking-widest">以山為師，以海為鄰</h1>
+      <p class="font-headline-md text-stone-200 mb-12 tracking-wider">在木雕藝術中找回生命的寧靜與喜悅</p>
+      <div class="flex justify-center gap-6">
+        <div class="w-px h-24 bg-white/40"></div>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-[1440px] mx-auto px-8 md:px-margin-desktop py-section-gap">
+    <!-- Heritage Section -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center mb-section-gap">
+      <div class="md:col-span-5">
+        <span class="font-label-sm text-on-tertiary-container mb-4 block uppercase">Our Heritage</span>
+        <h2 class="font-headline-lg text-primary mb-8">匠心獨具：木雕與閩南之美</h2>
+        <div class="space-y-6 font-body-lg text-on-surface-variant leading-relaxed">
+          <p>心雕居的故事，源自於藝術家陳炯輝先生對創作的執著。在這裡，排灣族粗獷、原始的木雕線條，與優雅細膩的閩南傳統建築型式巧妙融合，交織出一種獨特的審美層次。</p>
+          <p>接班人陳慶海先生傳承了這份對土地的關懷，將原本的創作空間轉化為與大眾分享美學與生活感的藝廊空間，讓每一位訪客在海風與木香中，感受工藝的溫度。</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mt-8">
+          <div class="aspect-square image-reveal"><img alt="Wood Sculpture 1" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/ADBb0uibFbqx84U254NJqgsR33tn3L9utGWq7IJGki49LDKLcxNFHGie11a0y6LDZTnzQOPsf8ypJmeCtb8QqENWTEUmhsPLUBz_reDRG4A4NqDSyzDguoYAJc1LnzFPyLIn-KB-gCVBS4tQJdcK_xBKMYXvEzt4IStlO6fXU-dF2NpU1xKqz-uedaZz9sxkGqw6F97YO-97b48ypWBc8fAFRLzBLRbiynOpmksrtnEvUMwscZDXnGwYws5PjpMOigfo6cQf6Rsz-7o1ZPo" />
+          </div>
+          <div class="aspect-square image-reveal"><img alt="Wood Sculpture 2" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/ADBb0ugyHm9yi9rNFsspKGEDDqnHmsLehCmSunzP93WAWhPMXDO9KlveoxXK9tejzQcsF8YnhKMqcp9nS_XQddOhOL03vdRlhF-3oEBCBJE250qmL1oM43KGmk_N_VPAbZjkagTGjqvgvbya-cJ_3q6pVhALkXTRl28KoNpz00deYpypqLSIrALcEqSxekEs3elOpL2Qvf5Q3y0UrgcPVnt-INGftOpRGdRMfBCJl1tKsHLPJzhuXlAgxNB3AIiCGdAxMByl8UohQV4T7AI" />
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-7 aspect-[4/5] image-reveal">
+        <img class="w-full h-full object-cover"
+          data-alt="Detailed close-up of a hand-carved wooden sculpture inspired by Paiwan tribal art, showcasing intricate textures and the dark walnut tones of the wood. The carving is positioned within a traditional Minnan architectural setting featuring red brick and dark timber beams. The lighting is soft and directional, highlighting the physical depth of the artisan's work and the rustic, museum-like atmosphere."
+          src="https://lh3.googleusercontent.com/aida/ADBb0uin1QhmvjVgDl9duMW02ZclmmEo1UL48hqqSGjaPyjDws6BcsHnUuJWP5HiyT1HMiKuarn6QkbYogD-OcTIRp7W2_18OrV_tn_7J_YxmaHSy3iWIsJBA1UiIQoMLnwJMpIhdZ0XounEHI-Z9IOw5mB3To7tjQatfRUaQbsXPutKTd_oBGAKKbfRhcsoe8_l4xOrDf_vjhuAt3COvJEgWfIVXcquBR0ylgn57IIyKl0r5gfsetm7SEpmakhtz-wPmH2wsgqeRdx8DC4" />
+      </div>
+    </section>
+    <!-- Gourmet Kitchen (心雕灶咖) -->
+    <section class="mb-section-gap">
+      <div class="text-center mb-24">
+        <span class="font-label-sm text-on-tertiary-container mb-4 block uppercase">The Kitchen</span>
+        <h2 class="font-headline-xl text-primary">心雕灶咖：舌尖上的山海經</h2>
+      </div>
+      <!-- Bento-style Grid for Menu -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Dish 1 -->
+        <div class="group">
+          <div class="aspect-[3/4] mb-8 image-reveal">
+            <img class="w-full h-full object-cover"
+              data-alt="A professional culinary shot of freshly blanched squid served on a handcrafted ceramic plate. The squid is glistening and topped with vibrant green scallions and a drizzle of rich, artisanal sesame sauce. The setting is a minimalist wooden dining table with soft daylight, evoking a sea-to-table gourmet experience in a serene, high-end restaurant atmosphere."
+              src="https://lh3.googleusercontent.com/aida/ADBb0ugbCFBWWQdBMcxKeazzi4GWs4rijIio_uUs8tulLuUf-oyFKZGsGxIRo4jOI2ITcksBJ9POvTXLQi7gqTbtKvjnR3roDQUIajTzX_Jy8mpkF2XXTd95ZoKXY4WwN3VRLtZYm-xLW27JHwemYANlH0zxmtDrxoVF0rFKsioMO8_TWOg2EnIwFU2WO1Zcc4HTifDJQLnVbPJaqoPFYoEYGN-VOo7VR9HwHz7pw2dhFufmvUc3pS1dFzPmJjvOy_ivnH0c5cfqBA00jrw" />
+          </div>
+          <h3 class="font-headline-md text-primary mb-3">汆燙特製透抽</h3>
+          <p class="text-on-surface-variant mb-4">嚴選在地鮮美透抽，以精準火候汆燙保留原味甜脆，佐以主廚秘製香醇胡麻醬與鮮切蔥花。</p>
+          <div class="w-12 h-px bg-outline-variant group-hover:w-full transition-all duration-700"></div>
+        </div>
+        <!-- Dish 2 -->
+        <div class="group mt-12 md:mt-24">
+          <div class="aspect-[3/4] mb-8 image-reveal">
+            <img class="w-full h-full object-cover"
+              data-alt="A beautifully grilled whole fish, golden-brown and steaming, presented on a rustic slate platter. Garnished with locally sourced herbs and a wedge of lemon. The lighting is warm and evocative of an evening dinner in a refined, traditional setting. The colors are earthy and rich, emphasizing the freshness of the daily catch."
+              src="https://lh3.googleusercontent.com/aida/ADBb0ugfYshGaDmiH7P_iKCPbuYjOcgTkJVT8k0SpWJDL_tlVvdkGkx6PXnXG39WKNTuhgUUUuIuQCsEEKQbqSHx0jUvq0GF8WvPc9KlZ2TC575wjm3SSj-uwWQj1BuWZtH530WexT67MT742PXILWPl0bCM-Mc6Tr8tPOV--ToOVlmbriVJBv-EYgSHCtRHgZ54vIRpCONaaWQqX1h5pdcZtpbcwIjnANOykXZmA7tT9RbgTlffbqRwzIFObD-Odb44NymLDLxgXhYYIUo" />
+          </div>
+          <h3 class="font-headline-md text-primary mb-3">當季鮮魚 (午仔魚、赤鯧)</h3>
+          <p class="text-on-surface-variant mb-4">每日晨間由漁港直送，依照魚獲種類選用清蒸或炭火鹽烤，完美呈現海洋最純粹的鮮甜滋味。</p>
+          <div class="w-12 h-px bg-outline-variant group-hover:w-full transition-all duration-700"></div>
+        </div>
+        <!-- Dish 3 -->
+        <div class="group">
+          <div class="aspect-[3/4] mb-8 image-reveal">
+            <img class="w-full h-full object-cover"
+              data-alt="Succulent grilled chicken leg with crispy golden skin, sliced and served on a bed of roasted root vegetables. The plate is an organic-shaped stoneware piece. The mood is warm and inviting, highlighting the firm texture and quality of the free-range mountain chicken from Nantou. High-contrast lighting focuses on the glistening texture of the meat."
+              src="https://lh3.googleusercontent.com/aida/ADBb0ujrL9rDmcPD1d30WI03w6JqXi_GcgiuLc15DHz6yDmcDtXd1d61mVINj0TAqPedJ_FsSAotLMO-AZLbr4Ln0X78knIbFPt2RUhWPbf6IBlv4Jtz8xdp3rhyeqKRhG6VsGkIMtsMxf2bQSHWo2ohqxXpH06txBr-RIq5_0fV_9O9KslBSPJMSk0_jUFO3heFs815VN-6UH7wCLiB8ZQUBs-GhUUVxlApnfEmP5VY7eH2eqxW3dPXUCUipNjotoYKuaiFX3Xx4YttlN8" />
+          </div>
+          <h3 class="font-headline-md text-primary mb-3">烤大土雞雞腿</h3>
+          <p class="text-on-surface-variant mb-4">選用南投山區放養土雞，肉質紮實有勁，外皮烤至金黃酥香，每一口都散發著濃郁的木炭燻香。</p>
+          <div class="w-12 h-px bg-outline-variant group-hover:w-full transition-all duration-700"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Atmosphere Section -->
+    <section class="mb-section-gap">
+      <div class="relative h-[600px] w-full overflow-hidden">
+        <img class="w-full h-full object-cover"
+          data-alt="The interior dining area of Xindiao Ju, featuring high ceilings with exposed wooden beams and large glass windows overlooking a lush garden. The furniture is made of heavy walnut wood, handcrafted and minimalist. The atmosphere is quiet and sophisticated, bathed in the soft, diffused light of a late afternoon. A sense of zen and artistic tranquility permeates the entire space."
+          src="https://lh3.googleusercontent.com/aida/ADBb0uhrZGYdBsxUUA4h67gxoD67aO98Mox-zWmOykYVXw8ScNJLGDVfKPfpzI-Sry6EWc46gLIfLtUhFJ45cNw45vmsTkD80qDDLe8z0OM8DtaSujlv3My2_jwFJ8Bzz7OhAN52AdrxpasuWSocoTU_HshM8S50-1ELnl6uCKOMyPVwyw8Cg1aMYTodDT6KPcfB79FHiGS4bBQkWuZQ_k49xCSVlARgV5DhLpAnU6oIxp2GCnxf2B_IW-cY8YZrey8NSkBix_Yj2qMjqT4" />
+        <div class="absolute inset-0 bg-primary/10"></div>
+        <div class="absolute bottom-12 left-12 max-w-lg bg-background/90 p-10 backdrop-blur-sm">
+          <h3 class="font-headline-md text-primary mb-4">藝術中的靜謐時光</h3>
+          <p class="font-body-md text-on-surface-variant italic">「我們不只是在用餐，而是在木頭的呼吸聲中，與大自然進行一場深度的對話。」</p>
+        </div>
+      </div>
+    </section>
+    <!-- Practical Info Section -->
+    <section class="bg-surface-container rounded-none p-12 md:p-20 grid grid-cols-1 md:grid-cols-2 gap-16">
+      <div>
+        <h2 class="font-headline-lg text-primary mb-12">造訪心雕居</h2>
+        <div class="space-y-8">
+          <div class="flex items-start gap-6">
+            <span class="material-symbols-outlined text-secondary pt-1">location_on</span>
+            <div>
+              <h4 class="font-label-sm text-stone-500 uppercase mb-1">Location</h4>
+              <p class="font-body-lg">苗栗縣苑裡鎮出水路64號</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-6">
+            <span class="material-symbols-outlined text-secondary pt-1">schedule</span>
+            <div>
+              <h4 class="font-label-sm text-stone-500 uppercase mb-1">Hours</h4>
+              <p class="font-body-lg">10:00 - 18:00 (每週二、三公休)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-6">
+            <span class="material-symbols-outlined text-secondary pt-1">call</span>
+            <div>
+              <h4 class="font-label-sm text-stone-500 uppercase mb-1">Contact</h4>
+              <p class="font-body-lg">037-867339</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 w-full h-64 shadow-sm border border-outline-variant overflow-hidden">
+          <iframe
+            src="https://maps.google.com/maps?width=100%25&amp;height=100%25&amp;hl=zh-TW&amp;q=358%E8%8B%97%E6%A0%97%E7%B8%A3%E8%8B%91%E8%A3%A1%E9%8E%AE%E5%87%BA%E6%B0%B4%E8%B7%AF64%E8%99%9F&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="flex flex-col justify-between">
+        <div class="p-8 border border-outline-variant bg-white/50">
+          <p class="font-body-lg text-primary mb-6">心雕居園區全面開放免費參觀。誠摯歡迎您來此漫步，欣賞工藝，品味山海。</p>
+          <div class="w-full h-64 bg-surface-dim overflow-hidden image-reveal"><img alt="Table setting at Xindiao Ju"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida/ADBb0ug5D6JhIdODgrfTI9ym5aDV25aUfiB9vPST6yh7U7xC96zuqBf6IreHjFXFssWvYQxPQ_GbHStkH9lDlSHy8htYcZRwZwg7FK7YN6dlT2W9RqHypTVzJkaNEVbNo-AUTj8fvvjqD6SZ9QL07lddGbCP9qN3Qg8cgG_Ov8XeFqa4_AnIEhWpmFNm9BOPctfpzs1wvT9JkbAdlv3eWsMc5sRDJa224hYjNjacsRfHBHxoj0B01LRygmfxdtqapfA76K_YQG_LVmkKuWw" />
+          </div>
+        </div>
+        <button
+          class="w-full mt-8 py-5 bg-primary text-on-primary font-headline-md tracking-widest hover:bg-on-primary-fixed-variant transition-all duration-500 shadow-lg uppercase">立即預約
+          Book Now</button>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="w-full mt-24 border-t border-stone-200 bg-stone-100 py-20 px-8 md:px-16">
+    <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+      <div class="max-w-xs">
+        <div class="text-xl font-serif text-amber-950 mb-4">心雕居 Xindiao Ju</div>
+        <p class="font-serif text-xs tracking-relaxed leading-loose text-stone-500">
+          融合排灣木雕藝術與閩南文化之美，在苗栗海岸線上的藝術綠洲。
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-24 gap-y-4">
+        <a class="font-serif text-xs tracking-relaxed text-stone-500 hover:text-amber-800 transition-all"
+          href="#">Location</a>
+        <a class="font-serif text-xs tracking-relaxed text-stone-500 hover:text-amber-800 transition-all"
+          href="#">Hours</a>
+        <a class="font-serif text-xs tracking-relaxed text-stone-500 hover:text-amber-800 transition-all"
+          href="#">Contact</a>
+        <a class="font-serif text-xs tracking-relaxed text-stone-500 hover:text-amber-800 transition-all"
+          href="#">Artisan Heritage</a>
+      </div>
+      <div class="text-stone-400 font-serif text-xs">
+        © 心雕居 Xindiao Ju. Crafted in Miaoli Yuanli.
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
